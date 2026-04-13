@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscar CEP:</title>
+</head>
+<body>
+    <h1>consulta de CEP</h1>
+    <input type="text" id="cep" placeholder="Digite o CEP">
+    <button onclick="buscarCEP()">Digite o CEP</button>
+    <input type="text" id="logradouro" placeholder="Logradouro">
+    <input type="text" id="numero" placeholder="Numero">
+    <input type="text" id="complemento"
+    placeholder="Complemento (casa, Apto. Bloco, Condominio)">
+    <input type="text" id="bairro" placeholder="Bairro">
+    <input type="text" id="cidade" placeholder="CIDADE">
+    <input type="text" id="uf" placeholder="UF">
+    <script>
+        const ceplnput = document.querySelector("#cep");
+        const logradourolnput = document.querySelector("#logradouro");
+        const bairroinput = document.querySelector("#bairro");
+        const cidadeinput = document.querySelector("#cidade");
+        const ufilput = document.querySelector("#uf");
+
+        async function buscarCEP(){
+        let cep = ceplnput.value.replace(/\D/g,"");
+
+        if (cep.length !==8){
+            alert("CEP invalido");
+            return;
+        }
+        const url = `https://viacep.com.br/ws/${cep}/json/`;
+        try {
+            const response = await fetch(url);
+            const data = await response.json();
+
+            if (data.erro) {
+                alert("CEP nao encontrado!");
+                return;
+            }
+            logradourolnput.value = data.logradouro;
+            bairroinput.value = data.barro;
+            cidadeinput.value = data.localidade;
+            unflnput.value = data.uf;
+
+        } catch (error){
+            console.error("Erro:", error);
+            alert("erro ao buscar CEP");
+        }
+        )
+        )
+        }
+ }
+    </script>
+    
+   
+</body>
+</html>
